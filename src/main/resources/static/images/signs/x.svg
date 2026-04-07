@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="title desc">
+  <title id="title">Indian Sign Language letter X</title>
+  <desc id="desc">Stylized educational illustration for the sign letter X.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff8ec"/>
+      <stop offset="100%" stop-color="#dff2ff"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#17324d"/>
+      <stop offset="100%" stop-color="#2f5b86"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="420" rx="36" fill="url(#bg)"/>
+  <circle cx="338" cy="84" r="44" fill="#ffd15c" opacity="0.7"/>
+  <circle cx="84" cy="330" r="58" fill="#5abf9a" opacity="0.18"/>
+  <rect x="30" y="30" width="90" height="58" rx="22" fill="url(#badge)"/>
+  <text x="75" y="68" text-anchor="middle" font-size="34" font-weight="800" fill="#ffffff">X</text>
+  <text x="210" y="64" text-anchor="middle" font-size="20" font-weight="700" fill="#ef8e2f">Sign flashcard</text>
+  <rect x="154" y="92" width="26" height="112" rx="14" fill="#ef8e2f" stroke="#17324d" stroke-width="4" transform="rotate(18 167 148)"/>
+  <rect x="188" y="82" width="26" height="122" rx="14" fill="#f7caa1" stroke="#17324d" stroke-width="4" transform="rotate(0 201 143)"/>
+  <rect x="222" y="92" width="26" height="112" rx="14" fill="#f7caa1" stroke="#17324d" stroke-width="4"/>
+  <rect x="256" y="106" width="26" height="98" rx="14" fill="#f7caa1" stroke="#17324d" stroke-width="4"/>
+  <path d="M126 210 C126 186, 142 167, 165 163 L248 163 C270 165, 287 183, 287 206 L287 340 C287 372, 262 397, 230 397 L182 397 C151 397, 126 372, 126 340 Z" fill="#f7caa1" stroke="#17324d" stroke-width="6"/>
+  <path d="M119 302 C86 294, 71 268, 79 240 C87 215, 111 202, 135 210 L165 220 L161 302 Z" fill="#f7caa1" stroke="#17324d" stroke-width="6"/>
+  
+  
+  
+  <text x="210" y="354" text-anchor="middle" font-size="22" font-weight="700" fill="#17324d">Match the hand shape to letter X</text>
+</svg>

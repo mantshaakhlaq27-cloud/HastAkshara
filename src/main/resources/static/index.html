@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HastAkshara</title>
+    <link rel="stylesheet" href="/style.css?v=5">
+</head>
+<body>
+<div class="page-shell">
+    <div class="floating-shape shape-one"></div>
+    <div class="floating-shape shape-two"></div>
+    <div class="floating-shape shape-three"></div>
+    <div id="toast" class="toast hidden"></div>
+
+    <section id="screen-splash" class="screen active">
+        <div class="hero-card">
+            <p class="eyebrow">Learn by watching, remembering, and playing</p>
+            <h1>HastAkshara</h1>
+            <p class="subtitle">A bright sign-learning space for deaf children. Explore each hand sign first, then take a friendly quiz.</p>
+            <form id="login-form" class="stack-form">
+                <input id="player-name" type="text" maxlength="32" placeholder="Enter your name" autocomplete="off">
+                <button type="submit" class="primary-btn">Start Learning</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="screen-home" class="screen">
+        <div class="top-bar">
+            <div>
+                <p class="eyebrow">Learning dashboard</p>
+                <h2 id="welcome-title">Welcome</h2>
+                <p id="home-stats" class="subtitle"></p>
+                <p id="learning-prompt" class="soft-banner"></p>
+            </div>
+            <div class="star-meter">
+                <span class="star-chip">Learn</span>
+                <span class="star-chip">Practice</span>
+                <span class="star-chip">Quiz</span>
+            </div>
+        </div>
+
+        <div class="card-grid">
+            <article class="difficulty-card">
+                <p class="tag">EASY</p>
+                <h3>Alphabet signs</h3>
+                <p>Learn the Indian Sign Language alphabet first, then answer quiz questions by matching the sign to the correct letter.</p>
+                <button class="primary-btn learn-btn" data-difficulty="EASY">Learn First</button>
+            </article>
+            <article class="difficulty-card">
+                <p class="tag">MEDIUM</p>
+                <h3>Useful sentences</h3>
+                <p>Practice everyday sentence signs like greetings, gratitude, and asking for help before the quiz begins.</p>
+                <button class="primary-btn learn-btn" data-difficulty="MEDIUM">Learn First</button>
+            </article>
+            <article class="difficulty-card">
+                <p class="tag">HARD</p>
+                <h3>Advanced phrases</h3>
+                <p>Study longer conversation phrases and school-life expressions, then try the advanced quiz round.</p>
+                <button class="primary-btn learn-btn" data-difficulty="HARD">Learn First</button>
+            </article>
+        </div>
+
+        <section class="leaderboard-card">
+            <div class="card-header">
+                <h3>Top Players</h3>
+                <p class="subtitle">Celebrate progress and come back stronger.</p>
+            </div>
+            <div id="leaderboard-list" class="leaderboard-list"></div>
+        </section>
+    </section>
+
+    <section id="screen-learn" class="screen">
+        <div class="learn-layout">
+            <aside class="lesson-sidebar">
+                <p id="learn-difficulty" class="tag"></p>
+                <h2 id="learn-title">Learn the sign</h2>
+                <p id="learn-progress-text" class="subtitle"></p>
+                <div class="progress-rail lesson-progress">
+                    <div id="learn-progress-fill" class="progress-fill"></div>
+                </div>
+                <div id="learn-dots" class="learn-dots"></div>
+                <button id="back-home" class="secondary-btn wide-btn">Back Home</button>
+            </aside>
+
+            <div class="learn-card">
+                <div class="lesson-badge-row">
+                    <span class="sparkle-pill">Watch the hand shape</span>
+                    <span id="learn-category" class="sparkle-pill"></span>
+                    <span id="learn-points" class="sparkle-pill alt-pill"></span>
+                </div>
+                <div class="sign-stage">
+                    <div class="sign-avatar">
+                        <div id="learn-cue-card" class="cue-card theme-sun" aria-label="Sign cue card">
+                            <p class="cue-label">Hand cue</p>
+                            <div class="cue-core">
+                                <span id="learn-cue-shape" class="cue-shape">Closed fist</span>
+                                <span id="learn-cue-arrow" class="cue-arrow">Hold still</span>
+                            </div>
+                            <div class="cue-meta">
+                                <span id="learn-cue-palm" class="cue-chip">Palm neutral</span>
+                                <span id="learn-cue-motion" class="cue-chip">Repeat slowly</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="letter-reveal">
+                        <p class="prompt-label">Answer label</p>
+                        <h3 id="learn-letter">A</h3>
+                    </div>
+                </div>
+                <div class="prompt-block">
+                    <p class="prompt-label">What to notice</p>
+                    <p id="learn-description" class="prompt-text"></p>
+                </div>
+                <div class="guide-grid">
+                    <div class="guide-card">
+                        <p class="prompt-label">Handshape</p>
+                        <p id="learn-handshape" class="prompt-text"></p>
+                    </div>
+                    <div class="guide-card">
+                        <p class="prompt-label">Movement</p>
+                        <p id="learn-movement" class="prompt-text"></p>
+                    </div>
+                </div>
+                <div class="prompt-block hint-block">
+                    <p class="prompt-label">Memory clue</p>
+                    <p id="learn-hint" class="prompt-text hint-text"></p>
+                </div>
+                <div class="prompt-block">
+                    <p class="prompt-label">How to make the sign</p>
+                    <ol id="learn-steps" class="step-list"></ol>
+                </div>
+                <div class="prompt-block">
+                    <p class="prompt-label">Practice note</p>
+                    <p id="learn-practice-note" class="prompt-text"></p>
+                </div>
+                <div class="lesson-action-row">
+                    <button id="toggle-letter" class="secondary-btn">Hide Answer</button>
+                    <button id="celebrate-card" class="secondary-btn">I Practiced This</button>
+                </div>
+                <div class="learn-footer">
+                    <button id="prev-card" class="secondary-btn">Previous</button>
+                    <button id="next-card" class="primary-btn">Next Sign</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-ready" class="screen">
+        <div class="result-card celebration-card">
+            <p class="eyebrow">Great learning round</p>
+            <h2 id="ready-title">You finished the lesson</h2>
+            <p id="ready-text" class="subtitle"></p>
+            <div class="sticker-row">
+                <span class="sticker">Star learner</span>
+                <span class="sticker">Ready to play</span>
+                <span class="sticker">Brave memory</span>
+            </div>
+            <div class="action-row center-row">
+                <button id="start-quiz-after-learning" class="primary-btn">Start Quiz</button>
+                <button id="review-learning" class="secondary-btn">Review Signs</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen-game" class="screen">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <p id="difficulty-label" class="tag"></p>
+                    <h2 id="question-counter"></h2>
+                    <p id="quiz-category" class="subtitle quiz-subtitle"></p>
+                </div>
+                <div class="quiz-stats">
+                    <span id="score-label"></span>
+                    <span id="timer-label" class="timer-pill"></span>
+                </div>
+            </div>
+            <div class="progress-rail">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="quiz-sign-panel">
+                <div class="quiz-sign-avatar">
+                    <div id="quiz-cue-card" class="cue-card theme-sky">
+                        <p class="cue-label">Sign cue</p>
+                        <div class="cue-core">
+                            <span id="quiz-cue-shape" class="cue-shape">Open palm</span>
+                            <span id="quiz-cue-arrow" class="cue-arrow">Move outward</span>
+                        </div>
+                        <div class="cue-meta">
+                            <span id="quiz-cue-palm" class="cue-chip">Palm neutral</span>
+                            <span id="quiz-cue-motion" class="cue-chip">Repeat slowly</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="quiz-sign-copy">
+                    <p class="prompt-label">Look at the sign first</p>
+                    <p class="subtitle">Study the sign cue, read the hint, and choose the correct answer from the options below.</p>
+                </div>
+            </div>
+            <div class="prompt-block">
+                <p class="prompt-label">What the sign means</p>
+                <p id="question-description" class="prompt-text"></p>
+            </div>
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <p class="prompt-label">Handshape</p>
+                    <p id="quiz-handshape" class="prompt-text"></p>
+                </div>
+                <div class="guide-card">
+                    <p class="prompt-label">Movement</p>
+                    <p id="quiz-movement" class="prompt-text"></p>
+                </div>
+            </div>
+            <div class="prompt-block hint-block">
+                <p class="prompt-label">Hint</p>
+                <p id="question-hint" class="prompt-text hint-text"></p>
+            </div>
+            <div class="prompt-block">
+                <p class="prompt-label">How to form the sign</p>
+                <ol id="quiz-steps" class="step-list"></ol>
+            </div>
+            <div class="prompt-block">
+                <p class="prompt-label">Practice note</p>
+                <p id="quiz-practice-note" class="prompt-text"></p>
+            </div>
+            <p id="feedback" class="feedback"></p>
+            <div id="options-grid" class="options-grid"></div>
+        </div>
+    </section>
+
+    <section id="screen-result" class="screen">
+        <div class="result-card">
+            <p class="eyebrow">Session complete</p>
+            <h2 id="result-score"></h2>
+            <p id="result-stats" class="subtitle"></p>
+            <p id="result-message" class="prompt-text"></p>
+            <div class="action-row center-row">
+                <button id="play-again" class="primary-btn">Play Again</button>
+                <button id="go-home" class="secondary-btn">Home</button>
+            </div>
+        </div>
+    </section>
+</div>
+<script src="/app.js?v=5"></script>
+</body>
+</html>
